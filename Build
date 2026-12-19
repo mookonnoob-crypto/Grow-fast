@@ -1,0 +1,26 @@
+name: build
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip sneak-grow.zip
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: 9.2.1
+          build-root-directory: sneak-grow
+      - run: gradle build
+        working-directory: sneak-grow
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sneak-grow-jar
+          path: |
+            sneak-grow/build/libs/*.jar
+            !sneak-grow/build/libs/*-sources.jar
